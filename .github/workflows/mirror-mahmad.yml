@@ -1,0 +1,36 @@
+name: Mirror to MahmadPaydar
+
+on:
+  push:
+    branches:
+      - mahmad-paydar
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    name: Publish source snapshot
+    if: github.repository == 'az0990998jighfrh-code/Nagram'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Push independent snapshot
+        env:
+          MIRROR_TOKEN: ${{ secrets.MAHMAD_REPO_TOKEN }}
+        run: |
+          if [ -z "$MIRROR_TOKEN" ]; then
+            echo "::error::MAHMAD_REPO_TOKEN secret is not set"
+            exit 1
+          fi
+          git config user.name "Mahmad Paydar"
+          git config user.email "mahmadpaydar@users.noreply.github.com"
+          TREE=$(git rev-parse 'HEAD^{tree}')
+          NEW_COMMIT=$(printf '%s\n' 'Mahmad Paydar v13.6.0 (1265)' | git commit-tree "$TREE" -F -)
+          echo "Snapshot commit: $NEW_COMMIT"
+          git push --force "https://x-access-token:${MIRROR_TOKEN}@github.com/az0990998jighfrh-code/MahmadPaydar.git" "$NEW_COMMIT:refs/heads/mahmad-paydar"
