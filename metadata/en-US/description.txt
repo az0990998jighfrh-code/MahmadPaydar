@@ -1,0 +1,11 @@
+Mahmad Paydar is an independent Telegram client focused on privacy, customization and a clean, modern experience.
+
+Features:
+- All Telegram chats, channels, groups and secret chats
+- Custom Mahmad Paydar identity with a unique plane icon
+- Theme, font and chat customization
+- Enhanced privacy and local preferences
+- Media saving, message tools and useful power-user options
+- No sponsored content or forced updates
+
+Mahmad Paydar is built for people who want a fast and private Telegram experience with their own look and feel.
